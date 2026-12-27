@@ -28,7 +28,7 @@ const SCHEMA = {
 
 export async function askGemini(text, key = process.env.GEMINI_API_KEY) {
   if (!key) throw new Error('no_key');
-  const model = process.env.GEMINI_MODEL || 'gemini-flash-latest';
+  const model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
   const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
     method: 'POST', signal: AbortSignal.timeout(25000),
     headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
