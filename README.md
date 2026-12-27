@@ -1,0 +1,1 @@
+# strings-payment-check
